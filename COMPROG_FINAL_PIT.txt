@@ -1,0 +1,360 @@
+#include <stdio.h>
+#include <time.h>
+
+void displaySubjects()
+{
+    printf("\n******************************\n");
+    printf("\nMy Subjects\n");
+    printf("[1] IT111\n");
+    printf("[2] IT112\n");
+    printf("[3] PURCOM\n");
+    printf("[4] RPH\n");
+    printf("[5] TCW\n");
+    printf("[6] MMW\n");
+    printf("[7] PATHFIT 1\n");
+    printf("[8] NSTP 101b\n");
+    printf("[9] Confirm Rent\n");
+    printf("[10] View Records\n");
+    printf("[11] Exit\n");
+
+}
+
+int computeChange( int enterPayment, int totalPrice)
+{
+    return enterPayment - totalPrice;
+}
+
+int main()
+{
+    FILE* file;
+    char completeName [30];
+    char viewRecords [30];   
+    int idNumber;
+    int selectSubject;
+    int selectBook;
+    int selectChoice;
+    int enterPayment;
+    int totalBooks = 0;
+    int totalPrice = 0;
+    int paymentChange = 0;
+    
+    printf("\n******************************\n");
+    printf("\n WAWA HUB: BOOK RENTING SPACE\n");
+    printf("\n******************************\n");
+    
+    printf("\nWelcome! Please enter your name and ID number\n");
+
+    printf("\nName: ");
+    fgets(completeName, sizeof(completeName), stdin);
+
+    printf("ID Number: ");
+    scanf("%d", &idNumber);
+
+    do
+    {
+        displaySubjects();
+        printf("\nSelect Subject: ");
+        scanf("%d", &selectSubject);
+
+        printf("\n******************************\n");
+
+        switch (selectSubject)
+        {
+            case 1:
+               printf("\nAvailable books for Computer Programming 1\n");
+               printf("[1] C Programming: Absolute Beginner's Guide by Greg Perry and David I. Miller - P150\n");
+               printf("[2] C Programming: A detailed approach to practical coding by Robert Meztler - P100\n");
+               printf("[3] Return\n");
+        
+               printf("\nSelect book to rent: ");
+               scanf("%d", &selectBook);
+
+               switch (selectBook)
+               {
+        
+                case 1:
+                   printf("\nYou rented: C Programming: Absolute Beginner's Guide\n");
+                   totalBooks ++;
+                   totalPrice += 150;
+                   break;
+
+                case 2: 
+                   printf("\nYou rented: C Programming: A detailed approach to practical coding - Robert Meztler\n");
+                   totalBooks ++;
+                   totalPrice += 100;
+                   break;
+        
+                case 3:
+                   printf("\nReturning to My Courses...\n");          
+                   break;
+
+                default:
+                   printf("Invalid choice!\n");
+                   break;
+                }
+            break;
+
+            case 2: 
+               printf("\nAvailable books for Introduction to Computing\n");
+               printf("[1] Introduction to Computing Explorations in Language, Logic, and Machines by David Evans - P100\n");
+               printf("[2] Return\n");
+               
+               printf("\nSelect book to rent: ");
+               scanf("%d", &selectBook);
+
+               switch (selectBook)
+               {
+                   case 1: 
+                      printf("\nYou rented: Introduction to Computing Explorations in Language, Logic, and Machines by David Evans\n");
+                      totalBooks ++;                  
+                      totalPrice += 100;                 
+                      break;
+       
+                   case 2: 
+                      printf("\nReturning to My Courses...\n");
+                      break;
+
+                   default:
+                      printf("Invalid choice!\n");
+                      break;
+               }
+               break;   
+    
+            case 3: 
+               printf("\nAvailable books for Purposive Communication\n");
+               printf("No available books...Returning to My Courses\n");
+               break;
+    
+            case 4: 
+               printf("\nAvailable books for Reading in Philippine History\n");
+               printf("No available books...Returning to My Courses\n");
+               break;
+    
+            case 5: 
+               printf("\nAvailable books for The Contemporary World\n");
+               printf("[1] Perspectives of Globalization by G.E Royce - P200\n");
+               printf("[2] Return\n");
+
+               printf("\nSelect book to rent: ");
+               scanf("%d", &selectBook);
+
+               switch (selectBook)
+               {
+                case 1:
+                   printf("\nYou rented: Perspectives of Globalization by G.E Royce\n");
+                   totalBooks ++;
+                   totalPrice += 200;
+                   break;
+       
+                   case 2: 
+                   printf("\nReturning to My Courses...\n");
+                   break;
+
+                   default:
+                   printf("Invalid choice!\n");
+                   break;
+                }
+                break;
+   
+            case 6: 
+               printf("\nAvailable books for Mathematics in the Modern World\n");
+               printf("[1] Appreciating Mathematics in the Modern World by the Department of Applied Mathematics - P100\n");
+               printf("[2] Return\n");
+
+               printf("\nSelect book to rent: ");
+               scanf("%d", &selectBook);
+
+               switch (selectBook)
+               {
+                case 1:
+                   printf("\nYou rented: Appreciating Mathematics in the Modern World by the Department of Applied Mathematics\n");
+                   totalBooks ++;
+                   totalPrice += 100;
+                   break;
+       
+                   case 2: 
+                   printf("\nReturning to My Courses...\n");
+                   break;
+
+                   default:
+                   printf("Invalid choice!\n");
+                   break;
+                }
+                break;
+            
+            case 7: 
+               printf("\nAvailable books for Physical Activities Towards Health and Fitness 1\n");
+               printf("No available books...Returning to My Courses\n");
+               break;
+
+            case 8:
+               printf("\nAvailable books for Civic Welfare Training Service 1\n");
+               printf("No available books...Returning to My Courses\n");
+               break;
+    
+            case 9:
+            if(totalBooks > 0)
+            {
+                printf("\nTotal books rented: %d\n", totalBooks);
+                printf("Total Price: %d\n", totalPrice);
+            
+                printf("\nConfirm rent?: \n");
+                printf("[1] Yes\n");
+                printf("[2] No\n");
+            
+                printf("\nSelect choice: ");
+                scanf("%d", &selectChoice);
+            
+                switch (selectChoice)
+                {
+            
+                    case 1:
+                       printf("\n******************************\n");
+                       printf("\nEnter Payment: P");
+                       scanf("%d", &enterPayment);
+                
+                    if(enterPayment == totalPrice)
+                    {
+                        printf("\n******************************\n");
+                        file = fopen("renting_records.txt", "a");
+
+                        if(file == NULL)
+                        {
+                           printf("Error. File not found!");
+                           return 1;
+                        }
+
+                        time_t currentTime = time(NULL);
+
+                        fprintf(file, "\n******************************\n");
+                        fprintf(file, "\nReceived at %s", ctime(&currentTime));             
+                        fprintf(file, "\nName: %s", completeName);
+                        fprintf(file, "ID Number: %d\n", idNumber);
+                        fprintf(file, "Total Books: %d\n", totalBooks);
+                        fprintf(file, "Total Price: %d\n", totalPrice);
+                        fprintf(file, "Total Payment: %d\n", enterPayment);
+                        fprintf(file, "Status: PAID\n");
+
+                        fclose(file);
+
+                        printf("\nRented %d book(s) successfully. Transaction recorded!\n", totalBooks);
+
+                        totalBooks = 0;
+                        totalPrice = 0;
+                        break;
+                    }
+
+                    else if(enterPayment > totalPrice)
+                    {
+                        paymentChange = enterPayment - totalPrice;
+                        printf("\n******************************\n");
+                        printf("\nTotal Payment: P%d\n", enterPayment);
+                        printf("\nP%d - P%d = P%d\n", enterPayment, totalPrice, computeChange(enterPayment, totalPrice));
+                        printf("Change: P%d\n", paymentChange);
+
+                        file = fopen("renting_records.txt", "a");
+
+                        if(file == NULL)
+                        {
+                           printf("Error. File not found!");
+                           return 1;
+                        }
+
+                        time_t currentTime = time(NULL);
+
+                        fprintf(file, "\n******************************\n");
+                        fprintf(file, "\nReceived at %s", ctime(&currentTime));             
+                        fprintf(file, "\nName: %s", completeName);
+                        fprintf(file, "ID Number: %d\n", idNumber);
+                        fprintf(file, "Total Books: %d\n", totalBooks);
+                        fprintf(file, "Total Price: %d\n", totalPrice);
+                        fprintf(file, "Total Payment: %d\n", enterPayment);
+                        fprintf(file, "Payment Change: %d\n", paymentChange);
+                        fprintf(file, "Status: PAID\n");
+
+                        fclose(file);
+
+                        printf("\nRented and recorded %d book(s) successfully. Transaction recorded!\n", totalBooks);
+
+                        totalBooks = 0;
+                        totalPrice = 0;
+                        break;
+                    }
+                
+                    else if(enterPayment < totalPrice)
+                    {
+                        printf("\n******************************\n");
+                        printf("\nInvalid amount!\n");
+
+                        file = fopen("renting_records.txt", "a");
+
+                        if(file == NULL)
+                        {
+                           printf("Error. File not found!");
+                           return 1;
+                        }
+
+                        time_t currentTime = time(NULL);
+
+                        fprintf(file, "\n******************************\n");
+                        fprintf(file, "\nReceived at %s", ctime(&currentTime));             
+                        fprintf(file, "\nName: %s", completeName);
+                        fprintf(file, "ID Number: %d\n", idNumber);
+                        fprintf(file, "Total Books: %d\n", totalBooks);
+                        fprintf(file, "Total Price: %d\n", totalPrice);
+                        fprintf(file, "Total Payment: %d\n", enterPayment);
+                        fprintf(file, "Status: UNPAID\n");
+
+                        fclose(file);
+
+                        break;
+                    }
+                    
+                case 2: 
+                   printf("\nReturning to My Courses...\n");
+                   break;           
+            
+                default:
+                   printf("Invalid choice!\n");
+                   break;
+                }
+            }
+        
+            else
+            {
+                printf("\nNo books rented yet...Returning to My Courses\n");
+            }
+            break;
+
+        case 10:
+          file = fopen("renting_records.txt", "r");
+
+          if (file == NULL)
+          {
+            printf("No records found\n");
+          }
+          
+          printf("\nSTUDENT RECORDS\n");
+          
+          while (fgets(viewRecords, sizeof(viewRecords), file))
+          {
+            printf("%s", viewRecords);
+          }
+          
+          fclose(file);
+          break;
+    
+        case 11:
+           printf("\nEXITING WAWA HUB: BOOK RENTING SPACE...\n");
+           printf("\n******************************\n");
+           break;    
+
+        default:
+           printf("\nInvalid choice!\n");
+           break;
+    }
+
+    }while (selectSubject != 11);
+
+return 0; 
+}
